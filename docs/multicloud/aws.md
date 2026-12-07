@@ -6,7 +6,7 @@ Last updated: 2026-07-27
 <summary>References</summary>
 
 - [Connect AWS accounts](https://learn.microsoft.com/en-us/azure/defender-for-cloud/quickstart-onboard-aws)
-- [AWS security features](https://learn.microsoft.com/en-us/azure/defender-for-cloud/concept-aws)
+- [AWS security features](https://learn.microsoft.com/en-us/azure/defender-for-cloud/quickstart-onboard-aws)
 - [Multicloud planning](https://learn.microsoft.com/en-us/azure/defender-for-cloud/plan-multicloud-security-get-started)
 - [Defender for Containers on AWS](https://learn.microsoft.com/en-us/azure/defender-for-cloud/tutorial-enable-container-aws)
 

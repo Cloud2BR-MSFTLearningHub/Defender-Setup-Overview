@@ -41,7 +41,7 @@ For the current portal workflow and plan-management prerequisites, use
 | Compare Defender for Cloud workload plans, prerequisites, and supported resources | [Defender for Cloud support matrix](https://learn.microsoft.com/en-us/azure/defender-for-cloud/support-matrix-defender-for-cloud) |
 | Compare Defender for Servers Plan 1 and Plan 2 | [Plan Defender for Servers](https://learn.microsoft.com/en-us/azure/defender-for-cloud/plan-defender-for-servers) |
 | Decide whether foundational CSPM or Defender CSPM is required | [CSPM in Defender for Cloud](https://learn.microsoft.com/en-us/azure/defender-for-cloud/concept-cloud-security-posture-management) |
-| Confirm Microsoft 365 and Defender XDR license entitlements | [Microsoft 365 service descriptions](https://learn.microsoft.com/en-us/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-service-descriptions) |
+| Confirm Microsoft 365 and Defender XDR license entitlements | [Microsoft 365 service descriptions](https://learn.microsoft.com/en-us/office365/servicedescriptions/office-365-service-descriptions-technet-library) |
 
 ## Check regional availability and eligibility
 

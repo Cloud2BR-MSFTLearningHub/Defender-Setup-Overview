@@ -7,7 +7,7 @@ Last updated: 2026-07-27
 
 - [Defender for APIs overview](https://learn.microsoft.com/en-us/azure/defender-for-cloud/defender-for-apis-introduction)
 - [Enable Defender for APIs](https://learn.microsoft.com/en-us/azure/defender-for-cloud/defender-for-apis-deploy)
-- [Defender for APIs support matrix](https://learn.microsoft.com/en-us/azure/defender-for-cloud/support-matrix-defender-for-apis)
+- [Defender for APIs support matrix](https://learn.microsoft.com/en-us/azure/defender-for-cloud/defender-for-apis-prepare)
 
 </details>
 

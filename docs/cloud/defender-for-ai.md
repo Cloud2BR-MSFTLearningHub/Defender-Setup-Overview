@@ -5,7 +5,7 @@ Last updated: 2026-07-27
 <details markdown>
 <summary>References</summary>
 
-- [AI security in Defender for Cloud](https://learn.microsoft.com/en-us/azure/defender-for-cloud/ai-security)
+- [Defender for Cloud overview](https://learn.microsoft.com/en-us/azure/defender-for-cloud/defender-for-cloud-introduction)
 - [AI security posture management](https://learn.microsoft.com/en-us/azure/defender-for-cloud/ai-security-posture)
 - [AI threat protection](https://learn.microsoft.com/en-us/azure/defender-for-cloud/ai-threat-protection)
 - [Enable AI threat protection](https://learn.microsoft.com/en-us/azure/defender-for-cloud/ai-onboarding)
@@ -19,6 +19,8 @@ AI security posture management discovers and evaluates AI workloads, while AI
 threat protection detects supported runtime threats. As organizations ship AI
 features quickly, new risks appear: exposed model endpoints, excessive data
 access, and prompt-injection attacks that traditional controls do not cover.
+
+**Agent security licensing:** Since July 1, 2026, specified Microsoft Foundry and Copilot Studio agent discovery, posture, and threat-protection capabilities require an eligible Microsoft Agent 365 license. Defender CSPM continues to discover Foundry accounts and projects, and Defender for AI Services continues to protect supported Foundry models. Requirements and exceptions vary; see [Microsoft's agent security transition guidance](https://learn.microsoft.com/en-us/defender-xdr/security-for-ai/transition-agent-security-to-agent-365).
 
 ## Why enable it
 

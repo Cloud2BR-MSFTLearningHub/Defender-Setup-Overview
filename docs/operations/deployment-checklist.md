@@ -5,7 +5,7 @@ Last updated: 2026-07-27
 <details markdown>
 <summary>References</summary>
 
-- [Defender for Cloud planning](https://learn.microsoft.com/en-us/azure/defender-for-cloud/plan-defender-for-cloud)
+- [Defender for Cloud planning](https://learn.microsoft.com/en-us/azure/defender-for-cloud/defender-for-cloud-planning-and-operations-guide)
 - [Defender for Cloud support matrix](https://learn.microsoft.com/en-us/azure/defender-for-cloud/support-matrix-defender-for-cloud)
 - [Defender XDR prerequisites](https://learn.microsoft.com/en-us/defender-xdr/prerequisites)
 - [Configuration, plans, and pricing](configuration-plans-and-pricing.md)

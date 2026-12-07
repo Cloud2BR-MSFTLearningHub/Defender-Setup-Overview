@@ -6,7 +6,7 @@ Last updated: 2026-07-27
 <summary>References</summary>
 
 - [Connect GCP projects](https://learn.microsoft.com/en-us/azure/defender-for-cloud/quickstart-onboard-gcp)
-- [GCP security features](https://learn.microsoft.com/en-us/azure/defender-for-cloud/concept-gcp)
+- [GCP security features](https://learn.microsoft.com/en-us/azure/defender-for-cloud/quickstart-onboard-gcp)
 - [Multicloud planning](https://learn.microsoft.com/en-us/azure/defender-for-cloud/plan-multicloud-security-get-started)
 - [Defender for Containers on GCP](https://learn.microsoft.com/en-us/azure/defender-for-cloud/tutorial-enable-container-gcp)
 

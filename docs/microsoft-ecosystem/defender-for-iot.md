@@ -7,7 +7,7 @@ Last updated: 2026-07-27
 
 - [Defender for IoT overview](https://learn.microsoft.com/en-us/azure/defender-for-iot/organizations/overview)
 - [Plan OT monitoring](https://learn.microsoft.com/en-us/azure/defender-for-iot/organizations/plan-network-monitoring)
-- [Enterprise IoT security](https://learn.microsoft.com/en-us/defender-for-iot/device-builder/overview)
+- [Enterprise IoT security](https://learn.microsoft.com/en-us/azure/defender-for-iot/organizations/concept-enterprise)
 
 </details>
 
