@@ -1,6 +1,6 @@
 # Microsoft Defender XDR Overview
 
-Last updated: 2026-07-27
+Last updated: 2026-12-06
 
 <details markdown>
 <summary>References</summary>
@@ -98,7 +98,7 @@ DeviceProcessEvents
 
 Save high-value queries as custom detection rules so novel techniques become first-class alerts that feed the same incident correlation.
 
-Find high-severity alerts with account, mail, URL, or device evidence, then use
+Find medium- or high-severity alerts with related evidence, then use
 the shared alert ID to pivot to the related incident:
 
 ```kusto
@@ -107,12 +107,15 @@ AlertInfo
 | where Severity in~ ("High", "Medium")
 | join kind=inner (
     AlertEvidence
-    | where EntityType in~ ("Account", "Device", "MailMessage", "Url")
-    | project AlertId, EntityType, EntityValue
+    | where Timestamp > ago(24h)
+    | project AlertId, EntityType, AccountUpn, DeviceName, NetworkMessageId, RemoteUrl
 ) on AlertId
-| project Timestamp, AlertId, Title, Severity, ServiceSource, EntityType, EntityValue
+| project Timestamp, AlertId, Title, Severity, ServiceSource, EntityType,
+  AccountUpn, DeviceName, NetworkMessageId, RemoteUrl
 | order by Timestamp desc
 ```
+
+Evidence fields vary by entity; see the [AlertEvidence schema](https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-alertevidence-table).
 
 !!! note
     Defender XDR is the correlation and response layer. It does not create missing
