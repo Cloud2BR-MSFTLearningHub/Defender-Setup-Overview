@@ -1,6 +1,6 @@
 # Microsoft Defender for Cloud Apps Overview
 
-Last updated: 2026-07-27
+Last updated: 2026-12-06
 
 <details markdown>
 <summary>References</summary>
@@ -47,10 +47,11 @@ apps are in use and score each app's risk, exposing shadow IT. App connectors th
 use the APIs of sanctioned apps to pull activity logs, detect anomalies, and apply
 file and governance policies.
 
-For real-time control, Conditional Access App Control routes sessions through a
-reverse proxy so actions such as download or copy can be inspected and blocked as
-they happen, and App Governance monitors OAuth applications for risky permissions
-and behavior. Its signals also flow into Defender XDR.
+For real-time control, Conditional Access App Control can inspect and block
+actions such as downloads in supported browser sessions. Microsoft Edge supports
+in-browser protection; other supported browsers use a reverse proxy. App
+Governance monitors OAuth applications for risky permissions and behavior.
+Signals also flow into Defender XDR.
 
 ## Capability map
 
@@ -99,7 +100,7 @@ and behavior. Its signals also flow into Defender XDR.
 
 - **Cloud Discovery:** analyzes traffic logs from Defender for Endpoint or logs uploaded from proxies and firewalls to reveal and risk-score SaaS apps.
 - **App connectors:** API-based connectors to sanctioned apps pull activity, files, and configuration for anomaly detection and governance.
-- **Conditional Access App Control:** routes selected sessions through a reverse proxy, integrated with Entra Conditional Access, to enforce real-time session controls.
+- **Conditional Access App Control:** uses in-browser protection in supported Edge scenarios or a reverse proxy in other supported browsers, integrated with Entra Conditional Access. Session controls apply to browser sessions, not the Teams desktop application; review [client support and bypass considerations](https://learn.microsoft.com/en-us/defender-cloud-apps/proxy-intro-aad).
 - **App Governance:** monitors OAuth apps for risky permissions and behavior.
 
 ## Advanced hunting example

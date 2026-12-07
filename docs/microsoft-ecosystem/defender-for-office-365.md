@@ -1,6 +1,6 @@
 # Microsoft Defender for Office 365 Overview
 
-Last updated: 2026-07-27
+Last updated: 2026-12-06
 
 <details markdown>
 <summary>References</summary>
@@ -42,9 +42,10 @@ active detonation, click-time protection, and fast post-delivery remediation.
 ## How it works
 
 Defender for Office 365 layers on top of Exchange Online Protection. Safe
-Attachments detonates inbound files in an isolated sandbox before delivery, and
-Safe Links rewrites URLs so they are re-checked at the moment a user clicks,
-catching links that were weaponized after the message arrived. Impersonation and
+Attachments checks eligible email attachments in an isolated sandbox; delivery
+behavior depends on policy. Safe Links scans eligible URLs during mail flow and
+checks supported links at click time, helping detect links weaponized after
+delivery. Impersonation and
 spoof-intelligence models defend against business email compromise, and protection
 extends to links and files shared in Teams, SharePoint, and OneDrive.
 
@@ -97,8 +98,8 @@ threat is correlated with the endpoint and identity it touches.
 ## Architecture and prerequisites
 
 - **Layering:** Defender for Office 365 builds on Exchange Online Protection; native deployment on Exchange Online needs no Mail Exchange (MX) record change.
-- **Safe Attachments:** sandbox detonation before delivery, with dynamic delivery to reduce latency.
-- **Safe Links:** URL rewrite and time-of-click checking, including in Teams and Office apps.
+- **Safe Attachments:** sandbox scanning with policy-dependent delivery; dynamic delivery can deliver the message with placeholders while attachments are scanned.
+- **Safe Links:** URL scanning and time-of-click protection in supported email, Teams, and Office scenarios. Rewriting and coverage depend on policy and client; see [limitations](https://learn.microsoft.com/en-us/defender-office-365/safe-links-about).
 - **Policies:** Standard and Strict preset policies apply Microsoft-recommended settings; email authentication (SPF, DKIM, DMARC) underpins anti-spoofing.
 - **Licensing:** Plan 1 (protection) and Plan 2 (Threat Explorer, attack simulation, and automated investigation and response).
 
