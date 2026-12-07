@@ -105,13 +105,14 @@ threat is correlated with the endpoint and identity it touches.
 
 ## Advanced hunting example
 
-Trace clicks on a malicious URL after delivery:
+Review allowed Safe Links clicks with a phishing verdict at click time:
 
 ```kusto
 UrlClickEvents
 | where Timestamp > ago(7d)
 | where ActionType == "ClickAllowed"
-| project Timestamp, Url, AccountUpn, NetworkMessageId
+| where ThreatTypes has "Phish"
+| project Timestamp, Url, AccountUpn, NetworkMessageId, ThreatTypes
 ```
 
 Find phishing messages that were delivered and retain the message identifier for

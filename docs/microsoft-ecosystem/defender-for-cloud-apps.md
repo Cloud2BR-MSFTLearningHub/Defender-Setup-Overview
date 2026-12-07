@@ -111,7 +111,7 @@ Investigate high-volume SaaS downloads in the unified schema:
 CloudAppEvents
 | where Timestamp > ago(24h)
 | where ActionType == "FileDownloaded"
-| summarize downloads = count() by AccountUpn, Application, bin(Timestamp, 1h)
+| summarize downloads = count() by AccountId, Application, bin(Timestamp, 1h)
 | where downloads > 100
 ```
 
@@ -122,8 +122,11 @@ CloudAppEvents
 | where Timestamp > ago(24h)
 | where IPAddress == "203.0.113.10"
 | summarize actions = count(), applications = make_set(Application, 20)
-  by AccountUpn, IPAddress, bin(Timestamp, 1h)
+  by AccountId, IPAddress, bin(Timestamp, 1h)
 | order by actions desc
 ```
+
+`AccountId` can be a UPN or another identifier depending on the source; see the
+[CloudAppEvents schema](https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-cloudappevents-table).
 
 Pilot session policies in report-only mode with emergency-access accounts excluded, and reauthorize expiring connectors on a schedule.
