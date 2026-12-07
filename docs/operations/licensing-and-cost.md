@@ -1,6 +1,6 @@
 # Microsoft Defender Licensing and Cost Planning
 
-Last updated: 2026-07-27
+Last updated: 2026-12-06
 
 <details markdown>
 <summary>References</summary>
@@ -52,7 +52,7 @@ checks, and live price tools, see [configuration, plans, and pricing](configurat
 ## Operational decisions
 
 - Assign plan-enablement permissions separately from cost approval, and review
-  resource-level overrides that may bypass the intended management-group scope.
+  resource-level overrides against the intended subscription or connector rollout.
 - Use tags or a cost-allocation model that maps Defender charges to an environment,
   product owner, and workload so spend can be challenged and forecast accurately.
 - Retain plan, meter, resource count, estimate assumptions, actual cost trend,

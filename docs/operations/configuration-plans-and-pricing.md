@@ -1,6 +1,6 @@
 # Configure Microsoft Defender Plans, Tiers, and Pricing
 
-Last updated: 2026-07-27
+Last updated: 2026-12-06
 
 <details markdown>
 <summary>References</summary>
@@ -21,8 +21,8 @@ cloud, resource type, and licensing agreement.
 ## Configure a Defender for Cloud plan
 
 1. Open [Microsoft Defender for Cloud](https://portal.azure.com/#view/Microsoft_Azure_Security/SecurityMenuBlade/~/1).
-2. Select **Environment settings**, then select the subscription, management
-   group, AWS account, or GCP project hierarchy that owns the resources.
+2. Select **Environment settings**, then select the subscription, AWS account,
+   or GCP project that owns the resources.
 3. Open **Defender plans**, choose the required plan, and review its included
    capabilities and billed components.
 4. Select **Settings & monitoring** to configure supported extensions, data
@@ -63,7 +63,7 @@ actual charges, then establish budgets and anomaly alerts before broad rollout.
 ## Operational decisions
 
 - Document the business purpose, eligible resources, regional assumptions, and
-   approval owner before changing any plan at management-group or connector scope.
+   approval owner before changing any plan across subscriptions or at connector scope.
 - Pilot settings that introduce agents, scanning, or data collection separately
    from the base plan so coverage, operational impact, and cost remain measurable.
 - Retain selected tier, scope, settings, support-matrix check, estimate, pilot
@@ -75,5 +75,7 @@ actual charges, then establish budgets and anomaly alerts before broad rollout.
 > but only posture visibility for a separate development subscription. It enables
 > the selected Defender for Servers tier on a 12-server pilot, confirms the
 > extension and MDE device coverage, and compares the resulting bill with its
-> estimate. It then applies the plan at the production management-group scope and
-> sets a budget alert before expanding the Arc rollout.
+> estimate. It then uses an approved rollout process for the production
+> subscriptions and sets a budget alert before expanding the Arc rollout.
+> The [management-group onboarding policy](https://learn.microsoft.com/en-us/azure/defender-for-cloud/onboard-management-group)
+> enables basic Defender for Cloud functionality by default, not paid plans.

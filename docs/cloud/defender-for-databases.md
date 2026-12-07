@@ -1,12 +1,13 @@
 # Microsoft Defender for Databases Overview
 
-Last updated: 2026-07-27
+Last updated: 2026-12-06
 
 <details markdown>
 <summary>References</summary>
 
 - [Protect databases with Defender for Cloud](https://learn.microsoft.com/en-us/azure/defender-for-cloud/tutorial-enable-databases-plan)
 - [Defender for Azure SQL](https://learn.microsoft.com/en-us/azure/defender-for-cloud/defender-for-sql-introduction)
+- [Defender for SQL servers on machines](https://learn.microsoft.com/en-us/azure/defender-for-cloud/defender-for-sql-usage)
 - [Defender for open-source databases](https://learn.microsoft.com/en-us/azure/defender-for-cloud/defender-for-databases-introduction)
 - [Defender for Cosmos DB](https://learn.microsoft.com/en-us/azure/defender-for-cloud/concept-defender-for-cosmos)
 
@@ -37,13 +38,14 @@ patterns against the exact engine you run.
 | Vulnerability posture is assessed ad hoc | Built-in vulnerability assessment reports drift (where supported) |
 | Each engine is monitored differently | Consistent coverage across Azure SQL, open-source, and Cosmos DB |
 
-**Value in one line:** it catches credential-based and injection attacks on your
-data tier that infrastructure monitoring simply cannot see.
+**Value in one line:** it adds database-specific threat detection to complement
+infrastructure monitoring; coverage and detections vary by engine.
 
 ## How it works
 
-Defender for Databases attaches to the database service rather than the host. For
-each supported engine it applies behavioral analytics and threat intelligence to
+Depending on the subplan and hosting model, Defender for Databases uses service
+telemetry or extensions on the host. For supported engines it applies behavioral
+analytics and threat intelligence to
 query and login telemetry, learning what normal access looks like and alerting on
 deviations such as a brute-force login, a SQL injection pattern, or access from an
 unfamiliar principal or location. Where the engine supports it, vulnerability
@@ -61,7 +63,7 @@ application evidence around it.
 | --- | --- |
 | Azure SQL Database and Azure SQL Managed Instance | Defender for Azure SQL |
 | SQL Server on Azure VM or Arc-enabled machine | Defender for SQL servers on machines |
-| Azure Database for PostgreSQL, MySQL, or MariaDB where supported | Defender for open-source relational databases |
+| Azure Database for PostgreSQL or MySQL Flexible Server; supported Amazon RDS engines including MariaDB | Defender for open-source relational databases |
 | Azure Cosmos DB | Defender for Azure Cosmos DB |
 
 ## Enable
@@ -84,10 +86,10 @@ application evidence around it.
 ## Architecture and prerequisites
 
 - **Azure SQL / Managed Instance:** protection is built into the service with no agent; pair with SQL vulnerability assessment and auditing to Log Analytics.
-- **SQL Server on machines:** requires the SQL IaaS or Arc extension and the Azure Monitor Agent to relay events.
-- **Open-source relational (PostgreSQL, MySQL, MariaDB):** agentless where supported by the plan and region.
+- **SQL Server on machines:** check the [current prerequisites](https://learn.microsoft.com/en-us/azure/defender-for-cloud/defender-for-sql-usage), including SQL IaaS or Arc registration, the Defender for SQL extension, supported platforms, and network access. The plan is transitioning to a new agent architecture; Azure Monitor Agent can be a fallback rather than a universal requirement.
+- **Open-source relational:** supported Azure PostgreSQL and MySQL Flexible Server and Amazon RDS engines differ; review the [availability list](https://learn.microsoft.com/en-us/azure/defender-for-cloud/defender-for-databases-introduction).
 - **Azure Cosmos DB:** agentless control-plane and data-plane analysis.
-- **Permissions:** Security Admin / Owner to enable subplans; database-level access is not required for detection.
+- **Permissions:** follow the requirements for each subplan and hosting model. Enabling SQL servers on machines on a subscription, including Azure Policy, requires Subscription Owner permissions and has SQL Server service-account prerequisites.
 
 ## Detections and MITRE ATT&CK
 

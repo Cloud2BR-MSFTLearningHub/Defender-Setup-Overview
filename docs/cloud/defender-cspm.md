@@ -1,6 +1,6 @@
 # Microsoft Defender CSPM Overview
 
-Last updated: 2026-07-27
+Last updated: 2026-12-06
 
 <details markdown>
 <summary>References</summary>
@@ -18,8 +18,8 @@ Last updated: 2026-07-27
 Cloud Security Posture Management (CSPM) discovers resources, evaluates their
 configuration, and prioritizes security risk across Azure, AWS, and GCP. It
 answers three questions continuously: what do I have, how is it exposed, and
-what should I fix first. Foundational CSPM is free and turned on for every
-connected environment; Defender CSPM adds the context that separates a long list
+what should I fix first. Foundational CSPM is free; enable and connect each environment as required.
+Defender CSPM adds the context that separates a long list
 of findings from an actionable, risk-ranked plan.
 
 ![Defender for Cloud security posture and secure score dashboard](https://learn.microsoft.com/en-us/azure/defender-for-cloud/media/secure-score-security-controls/security-posture-page.png)
@@ -46,14 +46,14 @@ measurable remediation plan that shrinks the attack surface before it is exploit
 
 CSPM does not need agents to start. When you connect an Azure subscription, an AWS
 account, or a GCP project, Defender for Cloud reads the cloud provider's own APIs
-to build an inventory and continuously compares every resource against the
-Microsoft Cloud Security Benchmark and any regulatory standards you assign. Each
-gap becomes a recommendation, each recommendation affects the secure score, and
-the score gives you one percentage to track and report over time.
+to build an inventory and assess supported resources against the
+Microsoft Cloud Security Benchmark and any regulatory standards you assign.
+Findings can produce recommendations; secure score is based on some benchmark
+recommendations, not every finding.
 
 Defender CSPM adds a graph on top of that inventory. Agentless scanning takes a
-point-in-time snapshot of disks, identities, and configurations without installing
-anything, and the cloud security graph links those facts together. Cloud Security
+point-in-time snapshots of supported machine disks without installing an in-guest
+agent, and the cloud security graph links those findings with other context. Cloud Security
 Explorer lets you query the graph, for example, "internet-exposed VMs with a
 known vulnerability and a path to sensitive data," and attack path analysis walks
 the graph automatically to show the chained steps an attacker could take from
@@ -90,8 +90,8 @@ exposure to impact.
 ## Architecture and prerequisites
 
 - **Onboarding model:** foundational CSPM activates automatically for connected Azure subscriptions; Defender CSPM is a paid plan enabled per subscription, AWS account, or GCP project in Environment settings.
-- **Agentless scanning:** creates a temporary snapshot of managed disks using a Microsoft-managed identity, analyzes it in an isolated Microsoft environment, and deletes it. This requires no in-guest agent and has no runtime performance impact.
-- **Permissions:** onboarding needs Security Admin or Owner at the target scope, plus reader-level access to the cloud provider for multicloud connectors.
+- **Agentless scanning:** scans supported cloud-machine disks from snapshots without an in-guest agent. Check [coverage, permissions, and limitations](https://learn.microsoft.com/en-us/azure/defender-for-cloud/enable-agentless-scanning-vms); enabling the setting alone does not guarantee every machine is scanned.
+- **Permissions:** check the [plan prerequisites](https://learn.microsoft.com/en-us/azure/defender-for-cloud/tutorial-enable-cspm-plan) and cloud-specific connector requirements. For Azure, a Subscription Owner must enable the plan for agentless scanning to be enabled by default.
 - **Standards engine:** assessments run as Azure Policy definitions against the Microsoft Cloud Security Benchmark and any assigned regulatory initiatives (for example ISO 27001, PCI DSS, NIST SP 800-53).
 - **Export:** secure score and recommendations can stream to Log Analytics or Event Hubs through continuous export for Microsoft Sentinel or a data lake.
 
@@ -107,7 +107,10 @@ Attack path analysis pre-computes these chains and scores each path by exploitab
 
 ## Scale with governance
 
-- Enable Defender CSPM at the management-group scope so new subscriptions inherit it.
+- Manage rollout across subscriptions with appropriate Azure Policy and verify
+  the paid plan and components on each subscription. The standard
+  [management-group onboarding policy](https://learn.microsoft.com/en-us/azure/defender-for-cloud/onboard-management-group)
+  enables basic functionality, not paid plans by default.
 - Use governance rules to auto-assign an owner and remediation due date to recommendations by tag or scope.
 - Drive remediation through Azure Policy DeployIfNotExists and infrastructure-as-code rather than manual portal fixes.
 - Track secure score over time as a program KPI and alert on regressions through continuous export.
