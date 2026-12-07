@@ -1,6 +1,6 @@
 # Microsoft Defender for Identity Overview
 
-Last updated: 2026-07-27
+Last updated: 2026-12-06
 
 <details markdown>
 <summary>References</summary>
@@ -121,18 +121,22 @@ IdentityLogonEvents
 | where failures > 25
 ```
 
-Find directory queries that enumerate service principal names, then pivot to the
-originating account and device before taking credential-response actions:
+Find directory queries containing `servicePrincipalName`, then investigate the
+originating account and device. This is a starting point, not proof of malicious
+enumeration; results depend on the tenant's available telemetry:
 
 ```kusto
 IdentityQueryEvents
 | where Timestamp > ago(24h)
-| where QueryType has "SPN"
+| where Query contains "servicePrincipalName"
 | summarize queries = count(), targets = make_set(QueryTarget, 20)
   by AccountUpn, DeviceName, bin(Timestamp, 1h)
 | where queries > 20
 | order by queries desc
 ```
+
+See the [IdentityQueryEvents schema](https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-identityqueryevents-table);
+`QueryType` describes query categories, while `Query` contains the query string.
 
 !!! note
     Defender for Identity complements Microsoft Entra ID Protection. The former

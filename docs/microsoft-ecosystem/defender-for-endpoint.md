@@ -1,6 +1,6 @@
 # Microsoft Defender for Endpoint Overview
 
-Last updated: 2026-07-27
+Last updated: 2026-12-06
 
 <details markdown>
 <summary>References</summary>
@@ -17,8 +17,8 @@ Last updated: 2026-07-27
 Defender for Endpoint is Microsoft's enterprise endpoint security platform for
 prevention, endpoint detection and response, investigation, and remediation.
 It supports eligible Windows, macOS, Linux, Android, and iOS platforms, combining
-next-generation antivirus, attack surface reduction, and behavioral endpoint detection and response (EDR) in one
-sensor.
+next-generation protection, attack surface reduction, and behavioral endpoint
+detection and response (EDR) where supported by the platform and license.
 
 ## Why enable it
 
@@ -39,11 +39,10 @@ detection, investigation, and rapid containment that feeds the wider XDR picture
 
 ## How it works
 
-A single Defender for Endpoint sensor delivers layered protection on each device:
-next-generation antivirus blocks known malware, attack surface reduction rules
-close common exploitation techniques, and the behavioral EDR engine streams
-process, file, network, and registry events to the cloud, where machine learning
-flags suspicious sequences, including fileless and living-off-the-land attacks.
+Defender for Endpoint combines prevention and detection capabilities. Available
+features and telemetry differ by operating system and plan: review the
+[platform documentation](https://learn.microsoft.com/en-us/defender-endpoint/microsoft-defender-endpoint#operating-systems)
+before assuming a particular sensor, rule, or event type is available.
 
 When something is found, responders can isolate the device, run live-response
 commands, and collect forensic evidence from the Defender portal, while automated
@@ -94,7 +93,7 @@ so an endpoint alert is correlated with the identity and email signals around it
 
 ## Architecture and prerequisites
 
-- **Sensor:** built into Windows 10/11 and Windows Server; installed via package on macOS and Linux; mobile uses the Defender app with Intune.
+- **Sensor:** deployment differs by OS and version. Check [minimum requirements](https://learn.microsoft.com/en-us/defender-endpoint/minimum-requirements) and the platform-specific onboarding guide; mobile deployment options depend on the management scenario.
 - **Onboarding:** Intune, Configuration Manager, Group Policy, or script; the onboarding blob authorizes the sensor to the tenant.
 - **Cloud dependency:** cloud-delivered protection and EDR require outbound access to the documented Microsoft endpoints; sample submission improves verdicts.
 - **Licensing:** Plan 1 (prevention), Plan 2 (full EDR, automated investigation, and threat intelligence), or Defender for Business for small and medium organizations.

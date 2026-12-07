@@ -1,6 +1,6 @@
 # Microsoft Defender for Business Overview
 
-Last updated: 2026-07-27
+Last updated: 2026-12-06
 
 <details markdown>
 <summary>References</summary>
@@ -57,8 +57,9 @@ Defender plans.
 
 1. Confirm tenant eligibility, user and server limits, and included licenses.
 2. Complete the guided setup in the Microsoft Defender portal.
-3. Onboard a pilot set of Windows, macOS, Linux, Android, or iOS devices that
-   meet the current platform requirements.
+3. Onboard a pilot set of supported Windows, macOS, Android, or iOS devices.
+   Windows and Linux servers require separate eligible server coverage; check
+   the [current requirements](https://learn.microsoft.com/en-us/defender-business/mdb-requirements).
 4. Review default next-generation protection, firewall, and attack-surface settings.
 5. Integrate Intune when available and define device groups and roles.
 6. Purchase and assign server coverage separately when required.
