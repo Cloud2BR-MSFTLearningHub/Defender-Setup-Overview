@@ -36,16 +36,16 @@ build an OT asset inventory and detect threats without touching production traff
 | Threats to control systems go unseen | Behavioral alerts flag anomalous OT activity |
 | SOC has no visibility into the plant | Alerts integrate with the SOC and Defender XDR |
 
-**Value in one line:** it makes the operational network visible and monitored
-without risking the availability or safety of control systems.
+**Value in one line:** it improves operational network visibility through
+passive monitoring, subject to safe design and OT review.
 
 ## How it works
 
 Defender for IoT monitors operational-technology networks passively. A network
 sensor receives a mirrored copy of traffic, typically through a switched port analyzer (SPAN) port or
 network test access point (TAP), and uses protocol-aware analysis to identify devices, map
-communication, and detect anomalies, all without sending a single packet to the
-equipment, which protects the availability and safety of control systems.
+communication, and detect anomalies without actively probing monitored devices.
+Safe deployment and management still require OT engineering and safety review.
 
 The sensor understands the industrial protocols that IT tools ignore, so it can
 baseline normal engineering activity and alert on deviations such as unauthorized
@@ -74,6 +74,9 @@ covered through Defender for Endpoint.
 
 - **OT network sensor:** a physical or virtual appliance that receives mirrored traffic through a SPAN port or TAP, performs deep packet inspection locally, and never transmits to the monitored devices.
 - **Management:** sensors can be air-gapped and locally managed or connected to the cloud experience where policy permits.
+- **Portal options:** Microsoft documents the unified Defender portal experience
+  for IoT as preview; assess its current availability and limitations before
+  choosing it over the Azure portal experience.
 - **Protocol coverage:** understands industrial protocols such as Modbus, DNP3, EtherNet/IP, and S7 to identify assets and behavior IT tools miss.
 - **Enterprise IoT:** managed-network IoT can instead be covered through Defender for Endpoint discovery.
 

@@ -18,9 +18,10 @@ Last updated: 2026-07-27
 Defender for Servers protects Windows and Linux machines in Azure, AWS, GCP,
 and on-premises environments. Non-Azure machines normally connect through Azure
 Arc. Microsoft Defender for Endpoint supplies endpoint detection and response,
-and the plan adds vulnerability assessment, file integrity monitoring, and
-agentless disk scanning so a server is protected whether or not an agent is
-healthy at any moment.
+and the plans provide vulnerability assessment. Plan 2 adds capabilities
+including file integrity monitoring and agentless scanning for supported
+cloud VMs. Agentless scanning complements endpoint protection; it does not
+replace a healthy endpoint sensor or guarantee coverage for every server.
 
 ## Why enable it
 
@@ -34,10 +35,11 @@ across every cloud and on-premises estate from a single plan.
 | Virtual machines (VMs) rely on inconsistent, per-team antivirus | Unified Defender for Endpoint endpoint detection and response (EDR) across Windows and Linux |
 | Vulnerabilities are discovered on a periodic scan cycle | Integrated vulnerability assessment reports continuously |
 | Non-Azure servers sit outside central security | Arc-connected AWS, GCP, and on-premises servers are covered |
-| A disabled agent means a blind spot | Agentless disk scanning still evaluates the machine |
+| A disabled agent means a blind spot | Plan 2 agentless scanning can assess supported cloud VMs but does not replace endpoint detection |
 
 **Value in one line:** it extends enterprise endpoint detection, vulnerability
-management, and hardening to every server, not just the ones inside Azure.
+management, and hardening to supported servers across Azure, multicloud, and
+on-premises environments.
 
 ## How it works
 
@@ -48,12 +50,11 @@ alerts and device data flow into both Defender for Cloud and the Microsoft
 Defender portal, so a server incident sits next to the endpoint and identity
 signals it relates to.
 
-The second layer is agentless. Defender for Cloud periodically snapshots the
-machine's disk to assess installed software, vulnerabilities, exposed secrets, and
-malware without depending on a running agent, while integrated vulnerability
-assessment keeps a live list of weaknesses. Non-Azure machines join through Azure
-Arc, which projects them into a subscription so the same plan, policies, and
-reporting apply whether the server runs in Azure, another cloud, or a datacenter.
+With Plan 2 and supported cloud VMs, agentless scanning periodically assesses
+disk snapshots for software, vulnerabilities, secrets, and malware without
+depending on a running in-guest sensor. It is not equivalent to real-time EDR
+and does not cover on-premises servers. Arc can connect non-Azure machines,
+but capabilities vary by environment and onboarding method.
 
 ## Plan choice
 
@@ -87,8 +88,8 @@ pricing and regional-support checks.
 ## Architecture and prerequisites
 
 - **Endpoint sensor:** Plan 1 and Plan 2 provision Microsoft Defender for Endpoint through the unified Microsoft Defender for Endpoint (MDE) extension, with automatic onboarding for Azure and Arc machines.
-- **Agentless disk scanning:** snapshot-based assessment evaluates vulnerabilities, exposed secrets, and malware without an in-guest agent; it complements, not replaces, the MDE sensor.
-- **Data collection:** the Azure Monitor Agent (AMA) supports capabilities such as file integrity monitoring; the legacy Log Analytics agent (MMA) is retired, so new deployments should standardize on AMA or agentless.
+- **Agentless disk scanning:** Plan 2 snapshot-based assessment evaluates supported Azure, AWS, and GCP VMs; it complements, not replaces, the MDE sensor.
+- **File integrity monitoring:** Plan 2 uses MDE and agentless scanning; migrate legacy AMA/MMA-based FIM as described in the [current guidance](https://learn.microsoft.com/en-us/azure/defender-for-cloud/file-integrity-monitoring-overview). AMA remains a supported method for eligible security data ingestion.
 - **Connectivity:** machines need outbound access to Defender for Endpoint and Defender for Cloud service endpoints; closed networks require the documented proxy or private configuration.
 - **Permissions:** enabling the plan requires Security Admin or Owner on the subscription; Arc onboarding requires the Azure Connected Machine Onboarding role.
 
@@ -108,7 +109,7 @@ Alerts surface in Defender for Cloud and the Microsoft Defender portal and can b
 
 ## Scale the deployment
 
-- Enable the plan at management-group scope and use the Defender for Endpoint integration setting so new machines onboard automatically.
+- Govern plan enablement across subscriptions with management-group policy and use the Defender for Endpoint integration setting for supported automatic onboarding.
 - For Arc, deploy the Connected Machine agent at scale with a service principal, a configuration-management package, or the install script.
 - Govern configuration with Azure Policy (for example, "Defender for Servers should be enabled") and remediate non-compliant subscriptions with DeployIfNotExists.
 

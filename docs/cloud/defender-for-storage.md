@@ -28,18 +28,19 @@ common delivery point for malware.
 
 A single malicious upload or a leaked SAS token can turn a storage account into
 a malware host or a data-loss event. Defender for Storage watches access patterns
-with Microsoft threat intelligence and can block malware at upload time, without
-changing how applications read and write data.
+with Microsoft threat intelligence and scans eligible uploads. Scanning is
+asynchronous: applications must gate access or processing on a trustworthy
+scan result rather than assume the upload itself is blocked.
 
 | Without Defender for Storage | With the plan enabled |
 | --- | --- |
 | Suspicious access is only visible in raw logs | Threat intelligence flags anomalous and malicious activity |
-| Uploaded files are trusted implicitly | Optional on-upload malware scanning blocks known-bad files |
+| Uploaded files are trusted implicitly | Optional on-upload scanning detects malware and supports configured response |
 | Sensitive-data exposure is discovered late | Sensitive-data threat detection prioritizes high-value accounts |
 | SAS and key abuse is hard to spot | Alerts highlight unusual token and key usage |
 
-**Value in one line:** it stops storage from becoming a quiet path for malware
-delivery and data theft, while keeping normal application access unchanged.
+**Value in one line:** it helps detect storage threats and supports workflows
+that prevent detected malware from spreading.
 
 ## How it works
 
@@ -50,9 +51,11 @@ exit node, unusual data extraction, or use of a leaked SAS token. This activity
 monitoring needs no agent and never sits in the data path, so it does not slow
 reads or writes.
 
-When you enable on-upload malware scanning, each uploaded blob is scanned by the
-Microsoft anti-malware engine and the result is surfaced as a blob index tag and
-an Event Grid event your application can act on. Sensitive-data threat detection
+When you enable on-upload malware scanning, eligible uploads trigger scanning by
+Microsoft Defender Antivirus. Index tags are enabled by default but can be
+disabled; Event Grid result delivery requires separate configuration. Scanning
+limits, exclusions, failures, and throughput can leave blobs unscanned.
+On-demand scanning can also assess supported existing objects. Sensitive-data threat detection
 adds weight to accounts that Microsoft Purview has flagged as holding sensitive
 information, so the highest-value data receives the closest attention.
 
@@ -87,7 +90,7 @@ information, so the highest-value data receives the closest attention.
 *Source: [Overview of Defender for Storage](https://learn.microsoft.com/en-us/azure/defender-for-cloud/defender-for-storage-introduction).*
 
 - **Activity monitoring:** analyzes the storage account's control-plane and data-plane operations from the Azure resource-logs pipeline; it is agentless and adds no data-path latency.
-- **On-upload malware scanning:** an in-account engine inspects each new blob, writes the result as a blob index tag, and emits an Event Grid event; a per-account monthly cap protects cost.
+- **Malware scanning:** on-upload scanning processes eligible blobs asynchronously; on-demand scanning supports existing objects. Tags are optional, Event Grid results require configuration, and monthly caps can stop scanning. See [malware scanning](https://learn.microsoft.com/en-us/azure/defender-for-cloud/introduction-malware-scanning).
 - **Sensitive-data threat detection:** uses Defender CSPM sensitive-data context (Microsoft Purview) to weight alerts on accounts holding regulated data.
 - **Scope model:** enable at subscription level for inheritance or override per storage account; malware scanning and sensitive-data detection are independent toggles.
 - **Permissions:** Security Admin / Owner to enable; scanning components use a system-assigned managed identity granted data access to the protected accounts.
@@ -108,6 +111,10 @@ application owner identity for the managed integration.
 
 Design the scan-result consumer to handle duplicate delivery, delayed delivery,
 and a result that cannot be acted on because the object was deleted or replaced.
+Treat missing, error, and not-scanned results as distinct from a clean result.
+Blob index tags can be modified by authorized users and should not be the sole
+security control. Built-in soft-delete remediation is available where supported;
+review its configuration and recovery behavior before enabling it.
 Use blob version or immutable object identifiers where the application supports
 them, preserve the original object and result in a controlled quarantine path,
 and make the workflow emit a success or failure record for every action. Monitor
