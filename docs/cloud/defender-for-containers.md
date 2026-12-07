@@ -1,6 +1,6 @@
 # Microsoft Defender for Containers Overview
 
-Last updated: 2026-07-27
+Last updated: 2026-12-06
 
 <details markdown>
 <summary>References</summary>
@@ -26,8 +26,8 @@ Kubernetes environments.
 
 Containers move fast, scale automatically, and are often built from third-party
 images, which makes vulnerable or misconfigured workloads easy to miss. Defender
-for Containers covers the full lifecycle: build, registry, and runtime. As a result, a
-known-vulnerable image or a suspicious in-cluster action is caught early.
+for Containers covers the full lifecycle: build, registry, and runtime for supported environments. Coverage and scan timing depend on the
+environment and enabled components.
 
 | Without Defender for Containers | With the plan enabled |
 | --- | --- |
@@ -41,9 +41,10 @@ cluster together, instead of trusting that every image and workload is clean.
 
 ## How it works
 
-Defender for Containers protects three stages of the container lifecycle. At build
-and registry time it scans images in supported registries for known
-vulnerabilities, so a risky image is flagged before it ever runs. At the cluster
+Defender for Containers protects several stages of the container lifecycle.
+Supported registry images are scanned for known vulnerabilities; a separately
+configured [Defender CLI](https://learn.microsoft.com/en-us/azure/defender-for-cloud/defender-cli-overview)
+can scan images in CI/CD or local development before they are pushed. At the cluster
 level, agentless discovery and Azure Policy assess Kubernetes configuration
 against hardening best practices. At runtime, a Defender sensor deployed to the
 nodes watches process, network, and Kubernetes audit activity for behavior that
@@ -51,9 +52,10 @@ matches known attack techniques.
 
 Coverage follows where the cluster lives: AKS integrates natively, while Amazon
 EKS, Google GKE, and other conformant clusters connect through a cloud connector
-or Azure Arc. Because Defender detects and recommends rather than enforces,
-blocking a non-compliant deployment still requires an admission controller such as
-Azure Policy for Kubernetes or Gatekeeper.
+or Azure Arc. Blocking a non-compliant deployment requires an explicitly
+configured enforcement mechanism. Options
+include configured [gated deployment](https://learn.microsoft.com/en-us/azure/defender-for-cloud/runtime-gated-overview)
+for supported images or Azure Policy for Kubernetes.
 
 ## Where it applies
 
@@ -87,7 +89,7 @@ Azure Policy for Kubernetes or Gatekeeper.
 
 - **Defender sensor:** a DaemonSet on cluster nodes provides runtime threat detection; it needs schedulable capacity and outbound access to Defender endpoints.
 - **Agentless discovery:** reads the Kubernetes API and, for supported clouds, the control plane to assess configuration without a sensor.
-- **Registry scanning:** images in supported registries (Azure Container Registry and connected AWS/GCP registries) are scanned on push, on pull, and continuously against the Microsoft feed.
+- **Registry scanning:** supported registries and scan triggers vary by environment; see [agentless vulnerability assessment](https://learn.microsoft.com/en-us/azure/defender-for-cloud/agentless-vulnerability-assessment-azure) for current coverage and refresh behavior.
 - **Azure Policy for Kubernetes:** a Gatekeeper-based admission add-on evaluates and can enforce policy at deployment time.
 - **Permissions:** onboarding requires Security Admin / Owner on the subscription and cluster-admin equivalent to install components.
 
@@ -133,9 +135,10 @@ alert title.
 - Restrict who can schedule privileged workloads or expose services, and work the Kubernetes hardening recommendations in secure score.
 
 !!! note
-    Defender recommends and detects; Azure Policy for Kubernetes, Gatekeeper, or
-    another admission controller performs preventive enforcement. ARO's managed
-    control plane also limits which components customers can directly manage.
+    Configure gated deployment or an appropriate admission policy explicitly
+    when prevention is required. Defender also supports binary drift blocking
+    where available. ARO's managed control plane limits which components
+    customers can directly manage.
 
 ## Operational decisions
 
@@ -150,6 +153,6 @@ alert title.
 
 > A registry scan identifies a critical vulnerability in an image used by an AKS
 > production deployment. The security team opens a remediation task for the image
-> owner, while the platform team adds an Azure Policy audit rule for that image tag.
-> After the patched image is released, the policy is moved to deny mode so future
-> deployments cannot use images with the same prohibited condition.
+> owner, while the platform team pilots a supported gated-deployment rule in audit
+> mode. After reviewing its impact and releasing a patched image, the team can
+> configure deny mode for deployments that violate its vulnerability policy.
