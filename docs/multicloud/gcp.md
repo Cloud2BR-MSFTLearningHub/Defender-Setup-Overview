@@ -1,6 +1,6 @@
 # Microsoft Defender for Cloud on Google Cloud
 
-Last updated: 2026-07-27
+Last updated: 2026-12-06
 
 <details markdown>
 <summary>References</summary>
@@ -80,8 +80,8 @@ same attack paths and Cloud Security Explorer queries.
 - **Connector model:** onboard a single project or an entire organization; the onboarding runs a Google Cloud deployment that provisions the required service accounts.
 - **Identity:** uses workload identity federation, so Defender for Cloud authenticates without long-lived service-account keys.
 - **Plans:** foundational CSPM plus Defender for Servers (Compute Engine via Arc and Microsoft Defender for Endpoint (MDE)) and Defender for Containers (Google Kubernetes Engine (GKE) and Artifact Registry) where eligible.
-- **APIs and scanning:** onboarding enables the required Google Cloud APIs; agentless scanning snapshots persistent disks.
-- **Permissions:** Security Admin / Owner in Azure plus Google Cloud roles to run the deployment.
+- **APIs and scanning:** ensure the required Google Cloud APIs are enabled; the onboarding script can enable them. Agentless scanning snapshots supported persistent disks.
+- **Permissions:** Azure Contributor is a connector prerequisite; some plans need additional Azure and GCP permissions. Review [current prerequisites](https://learn.microsoft.com/en-us/azure/defender-for-cloud/quickstart-onboard-gcp) and choose default or least-privilege access deliberately.
 
 ## Detections and operations
 

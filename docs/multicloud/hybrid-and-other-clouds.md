@@ -1,6 +1,6 @@
 # Defender for Hybrid, On-Premises, and Other Clouds
 
-Last updated: 2026-07-27
+Last updated: 2026-12-06
 
 <details markdown>
 <summary>References</summary>
@@ -43,9 +43,9 @@ the same protection, inventory, and reporting as the rest of the cloud estate.
 
 Azure Arc installs a lightweight connected-machine agent, for servers, or an agent
 set, for Kubernetes, that registers the resource as an Arc-enabled object inside an
-Azure subscription. Once projected, the resource can receive the same Defender
-plan, Azure Policy, and extensions as a native Azure resource, and its telemetry
-appears in both Defender for Cloud and the Microsoft Defender portal.
+Azure subscription. Once projected, supported resources can receive eligible
+Defender capabilities, Azure Policy, and extensions. Capabilities and telemetry
+vary by resource, plan, and configuration.
 
 Arc handles projection, not eligibility. A machine becomes protected only when the
 relevant Defender plan is enabled in its subscription and the required components
@@ -85,14 +85,16 @@ supported machines or Kubernetes clusters in clouds other than AWS and GCP.
 
 - **Connected Machine agent (azcmagent):** registers a server as an Arc resource and needs outbound HTTPS to Arc and Defender endpoints, or a configured proxy or private link.
 - **Arc-enabled Kubernetes agents:** deploy via Helm and require cluster-admin and egress to Arc endpoints.
-- **Extensions:** Defender capabilities (MDE, AMA, vulnerability assessment) are delivered as Arc VM extensions once the plan is enabled in the resource's subscription.
+- **Extensions:** check the required components and their health for the selected plan and supported operating system. Plan enablement alone does not confirm extension deployment or coverage.
 - **Placement:** choose tenant, subscription, resource group, region, and RBAC deliberately, because they define cost, policy inheritance, and access.
 - **Permissions:** Azure Connected Machine Onboarding plus Contributor to onboard; Security Admin / Owner to enable plans.
 
 ## Scale and operate
 
 - Onboard at scale with a service principal and a configuration-management package (Group Policy, Ansible, or the install script).
-- Govern with Azure Policy at the management-group scope so Arc resources receive the intended Defender plan and extensions automatically.
+- Govern rollout with appropriate Azure Policy assignments at management-group
+  scope; separately verify plan enablement, remediation, and extension health for
+  every intended subscription and resource.
 - Reconcile Arc inventory against the CMDB, monitor disconnected agents and certificate or proxy health, and define offboarding so retired assets stop billing and reporting.
 
 ## Connectivity and lifecycle control

@@ -1,6 +1,6 @@
 # Microsoft Defender for Cloud on AWS
 
-Last updated: 2026-07-27
+Last updated: 2026-12-06
 
 <details markdown>
 <summary>References</summary>
@@ -42,15 +42,15 @@ of risk across every cloud your organization runs.
 ## How it works
 
 An Amazon Web Services (AWS) connector uses a CloudFormation stack, or a StackSet for an entire
-organization, to create least-privilege Identity and Access Management (IAM) roles that let Defender for Cloud read
+organization, to create Identity and Access Management (IAM) roles that let Defender for Cloud read
 AWS configuration and, for selected plans, deploy the required components. From
 there, foundational cloud security posture management (CSPM) assesses AWS resources against the multicloud benchmark,
 and workload plans such as Defender for Servers and Defender for Containers extend
 to eligible EC2, EKS, and ECR resources.
 
-Everything the connector discovers flows into the same inventory, secure score,
-and cloud security graph as your Azure resources, so AWS findings are ranked on
-one scale and attack paths that cross from Azure into AWS become visible.
+Supported discoveries and findings can appear alongside Azure resources. Graph
+and attack-path coverage depends on the enabled plans, permissions, and supported
+resources; connector setup alone does not guarantee complete cross-cloud visibility.
 
 ## Typical coverage
 
@@ -84,10 +84,10 @@ one scale and attack paths that cross from Azure into AWS become visible.
 *Source: [Connect your AWS accounts](https://learn.microsoft.com/en-us/azure/defender-for-cloud/quickstart-onboard-aws).*
 
 - **Connector model:** a single account uses a CloudFormation stack; an AWS Organization uses a StackSet so member accounts onboard automatically.
-- **Roles:** the templates create least-privilege IAM roles for CSPM reads and, per plan, for agentless scanning, Defender for Servers (via Arc and MDE), and Defender for Containers (EKS and ECR).
+- **Roles:** generated templates create IAM roles for the selected plans and components. Review the requested access and choose the appropriate permissions option before deployment.
 - **Agentless scanning:** snapshots Amazon Elastic Block Store (EBS) volumes in the customer account and analyzes them in Microsoft's environment.
 - **CloudTrail:** required for control-plane detections; ensure a trail is enabled in scope.
-- **Permissions:** Security Admin / Owner in Azure plus AWS permissions to deploy the stack.
+- **Permissions:** Azure Contributor is a connector prerequisite; individual plans can require additional permissions, including Subscription Owner for Defender CSPM and server autoprovisioning. Review the [current prerequisites](https://learn.microsoft.com/en-us/azure/defender-for-cloud/quickstart-onboard-aws).
 
 ## Detections and operations
 
