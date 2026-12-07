@@ -1,6 +1,6 @@
 # Microsoft Sentinel and Defender Integration
 
-Last updated: 2026-07-27
+Last updated: 2026-12-06
 
 <details markdown>
 <summary>References</summary>
@@ -41,9 +41,9 @@ correlation, retention, and automation across every security source you own.
 
 ## How it works
 
-When you connect Microsoft Defender extended detection and response (XDR) to Sentinel, incidents and alerts
-synchronize between the two, so an incident can be worked in either portal without
-creating duplicates. Sentinel ingests that data alongside connectors for firewalls,
+When you connect Microsoft Defender extended detection and response (XDR) to Sentinel, supported incidents and alerts
+synchronize between the two. Overlapping incident-creation rules can still
+create duplicates, so review them during deployment. Sentinel ingests data alongside connectors for firewalls,
 networks, non-Microsoft clouds, and custom logs into a Log Analytics workspace,
 where analytics rules, workbooks, and hunting queries run across everything
 together.
@@ -67,6 +67,12 @@ same incident in a loop.
 4. Select incident integration and alert synchronization behavior deliberately.
 5. Add analytics rules only when the native Defender detection does not meet the need.
 6. Create automation rules and least-privilege Logic App playbooks.
+
+Onboarding Sentinel to the Defender portal automatically enables the Defender XDR
+connector; the manual connector steps for the Azure portal are not required in
+that case. Microsoft states that Sentinel in the Azure portal will no longer be
+supported after March 31, 2027. Plan the transition using the
+[current migration guidance](https://learn.microsoft.com/en-us/azure/sentinel/move-to-defender).
 
 ## Verify and operate
 

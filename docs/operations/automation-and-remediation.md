@@ -1,6 +1,6 @@
 # Defender Automation and Remediation
 
-Last updated: 2026-07-27
+Last updated: 2026-12-06
 
 <details markdown>
 <summary>References</summary>
@@ -42,7 +42,7 @@ response while keeping human approval on the actions that can disrupt production
 | Prevent an unsafe Azure configuration | Azure Policy deny or modify effect |
 | Enforce Kubernetes admission rules | Azure Policy for Kubernetes or Gatekeeper |
 | Repair deployed infrastructure | Infrastructure-as-code pull request and pipeline |
-| Respond to a Defender for Cloud alert | Workflow automation with Logic Apps |
+| Respond to a Defender for Cloud alert | Workflow automation with a supported consumption Logic App |
 | Orchestrate a cross-product incident | Defender XDR automation or Sentinel playbook |
 | Manage endpoint settings | Intune security policy |
 | Restrict risky identity access | Conditional Access |
