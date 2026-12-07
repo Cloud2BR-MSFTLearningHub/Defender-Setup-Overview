@@ -1,6 +1,6 @@
 # Microsoft Defender for APIs Overview
 
-Last updated: 2026-07-27
+Last updated: 2026-12-06
 
 <details markdown>
 <summary>References</summary>
@@ -31,13 +31,13 @@ the risky ones, and watches traffic for exploitation of the OWASP API risks.
 
 | Without Defender for APIs | With the plan enabled |
 | --- | --- |
-| Shadow and undocumented APIs go untracked | A live inventory shows APIs, usage, and exposure |
+| API exposure is hard to assess consistently | Inventory and findings show onboarded managed APIs, usage, and exposure |
 | Sensitive-data exposure is discovered during an incident | Risk context highlights APIs handling sensitive data |
 | Attacks on API logic look like normal requests | Runtime detections flag suspicious and anomalous calls |
 | Prioritization is guesswork | Findings rank internet-facing, sensitive APIs first |
 
-**Value in one line:** it makes your API estate visible and monitored, so the
-endpoints attackers probe are the endpoints you are already watching.
+**Value in one line:** it adds visibility and threat detection for eligible,
+onboarded APIs; it is not an inventory of every unmanaged or shadow API.
 
 ## How it works
 

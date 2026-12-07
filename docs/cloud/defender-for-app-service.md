@@ -1,6 +1,6 @@
 # Microsoft Defender for App Service Overview
 
-Last updated: 2026-07-27
+Last updated: 2026-12-06
 
 <details markdown>
 <summary>References</summary>
@@ -51,6 +51,11 @@ that could allow subdomain takeover after a site is deprovisioned. Detections
 appear as Defender for Cloud alerts with investigation context, so responders can
 move from alert to the affected app, deployment slot, and recommended action
 quickly.
+
+Dangling-DNS alerts are not an inventory of all existing dangling records.
+Microsoft notes that alerts might not fire if the custom domain does not point
+directly to App Service or if no site traffic was monitored after protection was
+enabled. Continue independent DNS inventory and decommissioning checks.
 
 ## Enable
 

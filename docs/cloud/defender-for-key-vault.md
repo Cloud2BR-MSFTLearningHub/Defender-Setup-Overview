@@ -1,6 +1,6 @@
 # Microsoft Defender for Key Vault Overview
 
-Last updated: 2026-07-27
+Last updated: 2026-12-06
 
 <details markdown>
 <summary>References</summary>
@@ -37,22 +37,19 @@ suggests abuse.
 | Anomalies require manual baselining | Behavioral analytics learn the normal access pattern |
 | Response is reactive after damage | Early alerts enable rotation before secrets are misused |
 
-**Value in one line:** it turns the vault from a silent single point of failure
-into a monitored tripwire that warns you the moment secrets are targeted.
+**Value in one line:** it adds threat detection for suspicious vault activity,
+complementing preventive access controls and incident response.
 
 ## How it works
 
 Defender for Key Vault evaluates both control-plane operations, such as creating or
 modifying a vault, and data-plane operations, such as reading secrets, keys, and
 certificates, against Microsoft threat intelligence and a learned baseline of
-normal access. When an identity, location, or access volume falls outside that
-baseline. For example, if an application principal suddenly enumerates every
-secret, it raises an alert with the caller, operation, and vault context.
+normal access. Depending on the detection, suspicious activity can generate an
+alert with investigation context. Available fields vary by alert and caller.
 
-The analysis is passive: it reads the vault's own telemetry and never blocks
-legitimate access, so enabling it cannot break an application. Its value is early
-warning, which gives you time to rotate the affected secrets before an attacker
-can use them.
+Defender alerts do not replace preventive controls or guarantee detection before
+credentials are used. Investigate promptly and coordinate rotation with owners.
 
 ## Enable
 
@@ -80,7 +77,7 @@ can use them.
 
 ## Detections and response
 
-Representative alerts include access from a suspicious IP or unusual location, a spike in secret or key enumeration, access by an application identity that has never touched the vault, and denied-then-succeeded patterns. Because the value is early warning, pre-build automated response: on a high-confidence alert, trigger a Logic App to rotate the affected secrets and keys and notify the vault owner. Use RBAC (not legacy access policies), private endpoints, purge protection, and short secret lifetimes as the preventive layer beneath detection.
+Review the [current Key Vault alert reference](https://learn.microsoft.com/en-us/azure/defender-for-cloud/alerts-azure-key-vault) for supported detections. Build a response workflow that notifies the owner and coordinates containment and rotation; automatic rotation without dependency checks can interrupt applications. Use RBAC, private endpoints, purge protection, and short secret lifetimes as preventive controls.
 
 !!! warning "Important"
     Defender detects suspicious access; it does not replace least privilege,
