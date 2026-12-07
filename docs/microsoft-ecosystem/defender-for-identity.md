@@ -39,8 +39,8 @@ correlated alerts before attackers reach domain dominance.
 
 ## How it works
 
-A lightweight sensor installed on domain controllers, and on supported AD FS or
-AD CS servers, inspects authentication traffic, directory changes, and network
+A sensor installed on domain controllers and supported AD FS, AD CS, or
+Microsoft Entra Connect servers inspects authentication traffic, directory changes, and network
 activity locally, then sends only the security signals to the cloud. Defender for
 Identity baselines normal behavior for each user and device and detects the
 techniques used across the attack chain, including reconnaissance and credential theft such as
@@ -57,6 +57,7 @@ Entra ID Protection's analysis of cloud sign-ins.
 - Active Directory Domain Services domain controllers.
 - Active Directory Federation Services and Active Directory Certificate Services
   in scenarios supported by current sensor guidance.
+- Microsoft Entra Connect servers, according to current deployment guidance.
 - Microsoft Entra identities correlated through the Defender XDR experience.
 
 ## Configure
@@ -64,8 +65,9 @@ Entra ID Protection's analysis of cloud sign-ins.
 1. Confirm licensing, directory topology, forests, trusts, and sensor support.
 2. Size domain controllers and validate required network connectivity.
 3. Create the Defender for Identity instance in the Defender portal.
-4. Download and deploy sensors using a dedicated directory service account design.
-5. Configure directory service accounts, VPN integration, and exclusions if needed.
+4. Choose and deploy the supported sensor version for each server.
+5. Configure service-account settings, VPN integration, and exclusions as applicable
+   to that version.
 6. Remediate identity posture findings and remove legacy protocols where feasible.
 
 ## Verify and operate
@@ -78,8 +80,8 @@ Entra ID Protection's analysis of cloud sign-ins.
 
 ## Architecture and prerequisites
 
-- **Sensor placement:** install the sensor directly on every domain controller, and on AD FS or AD CS servers where those signals are needed.
-- **Directory Service Account:** configure a group managed service account (gMSA) so the sensor can query the directory securely.
+- **Sensor placement and version:** follow the [current deployment guide](https://learn.microsoft.com/en-us/defender-for-identity/deploy/deploy-defender-identity) for domain controllers, AD FS, AD CS, and Entra Connect. Supported v2.x and v3.x sensors can coexist; v3.x requires eligible server versions and updates.
+- **Service account:** v3.x uses the local system account, not the gMSA configured for v2.x. If any sensor is v3.x, follow Microsoft's account-setting requirements for all sensors. VPN integration and syslog notifications require v2.x on the applicable domain controllers.
 - **Sizing and connectivity:** validate CPU and memory against domain-controller load, and allow outbound HTTPS to the Defender for Identity service.
 - **Surface:** signals appear in the Defender portal identity experience and feed Defender XDR.
 

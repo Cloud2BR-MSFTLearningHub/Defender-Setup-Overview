@@ -122,6 +122,7 @@ Threat Explorer or remediation review:
 EmailEvents
 | where Timestamp > ago(7d)
 | where ThreatTypes has "Phish"
+| where DeliveryAction == "Delivered"
 | project Timestamp, NetworkMessageId, SenderFromAddress, RecipientEmailAddress,
   Subject, DeliveryAction, DeliveryLocation, ThreatTypes
 | order by Timestamp desc

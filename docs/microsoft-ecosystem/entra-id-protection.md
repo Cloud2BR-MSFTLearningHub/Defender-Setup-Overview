@@ -1,6 +1,6 @@
 # Microsoft Entra ID Protection Overview
 
-Last updated: 2026-07-27
+Last updated: 2026-12-06
 
 <details markdown>
 <summary>References</summary>
@@ -84,7 +84,7 @@ Risk detections include anonymous IP address, atypical or impossible travel, mal
 SigninLogs
 | where TimeGenerated > ago(7d)
 | where RiskLevelDuringSignIn in ("high", "medium")
-| project TimeGenerated, UserPrincipalName, IPAddress, Location, RiskEventTypes
+| project TimeGenerated, UserPrincipalName, IPAddress, Location, RiskEventTypes_V2
 ```
 
 Roll policies out in report-only mode, review impact with the What If tool, then stage enforcement.
