@@ -5,7 +5,7 @@ Costa Rica
 [![GitHub](https://img.shields.io/badge/--181717?logo=github&logoColor=ffffff)](https://github.com/)
 [Cloud2BR OSS - Learning Hub](https://github.com/Cloud2BR-MSFTLearningHub)
 
-Last updated: 2026-07-27
+Last updated: 2026-12-06
 
 ----------
 
@@ -50,7 +50,7 @@ onboarded, and where its alerts and recommendations appear.
 
 | Environment | Native connection | Typical protection path |
 | --- | --- | --- |
-| Azure | Azure subscription | Enable Defender plans at management group or subscription scope |
+| Azure | Azure subscription | Enable plans on subscriptions; use policy or approved automation to manage rollout at scale |
 | AWS | Defender for Cloud AWS connector | Connect accounts, deploy required AWS resources, and select plans |
 | Google Cloud | Defender for Cloud GCP connector | Connect projects or organizations, grant roles, and select plans |
 | On-premises and other clouds | Azure Arc | Arc-enable servers or Kubernetes, then enable the relevant plan |

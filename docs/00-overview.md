@@ -1,6 +1,6 @@
 # What Is Microsoft Defender?
 
-Last updated: 2026-07-27
+Last updated: 2026-12-06
 
 <details markdown>
 <summary>References</summary>
@@ -93,7 +93,7 @@ response actions. They do not automatically rewrite every unsafe cloud resource.
 | --- | --- | --- |
 | Defender for Cloud plans | Microsoft Defender for Cloud in the Azure portal | Continuous export to Log Analytics (`SecurityAlert`) or Event Hubs |
 | Defender XDR (extended detection and response) products | Microsoft Defender portal | Advanced hunting with KQL (Kusto Query Language) and the streaming API (application programming interface) |
-| Microsoft Sentinel | Defender portal or Azure portal | Log Analytics workspace, analytics rules, and workbooks |
+| Microsoft Sentinel | Defender portal; Azure portal support ends after March 31, 2027 | Log Analytics workspace, analytics rules, and workbooks |
 | Entra ID (identity) Protection | Microsoft Entra admin center | Sentinel connector and Microsoft Graph |
 
 Alerts from every layer can converge in Defender XDR (extended detection and response) and Microsoft Sentinel, which is what makes cross-domain correlation possible. Decide the primary incident queue (Defender XDR (extended detection and response) or Sentinel) before enabling connectors so ownership and automation stay unambiguous.
