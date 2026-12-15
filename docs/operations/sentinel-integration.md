@@ -18,7 +18,7 @@ Microsoft Sentinel is Microsoft's cloud-native security information and event ma
 generate specialized detections and response context; Sentinel combines those
 signals with Microsoft and third-party data for broader analytics and automation.
 
-![Microsoft Sentinel incident investigation graph showing related security entities](https://learn.microsoft.com/en-us/azure/sentinel/media/overview/map-timeline.png)
+![Microsoft Sentinel incident investigation graph showing related security entities](../images/learn-public/sentinel-map-timeline.png)
 
 *Source: [Microsoft Sentinel overview](https://learn.microsoft.com/en-us/azure/sentinel/overview).* 
 

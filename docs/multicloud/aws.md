@@ -18,7 +18,7 @@ Defender for Cloud connects AWS organizations or accounts to provide cloud
 posture management and selected workload protections. It does not turn AWS into
 an Azure subscription; protection remains resource- and plan-specific.
 
-![Selecting Defender plans while onboarding an AWS account](https://learn.microsoft.com/en-us/azure/defender-for-cloud/media/quickstart-onboard-aws/add-aws-account-plans-selection.png)
+![Selecting Defender plans while onboarding an AWS account](../images/learn-public/aws-plans-selection.png)
 
 *Source: [Connect your AWS accounts to Microsoft Defender for Cloud](https://learn.microsoft.com/en-us/azure/defender-for-cloud/quickstart-onboard-aws).*
 
@@ -79,7 +79,7 @@ resources; connector setup alone does not guarantee complete cross-cloud visibil
 
 ## Architecture and prerequisites
 
-![AWS accounts represented in the Defender for Cloud overview](https://learn.microsoft.com/en-us/azure/defender-for-cloud/media/quickstart-onboard-aws/aws-account-in-overview.png)
+![AWS accounts represented in the Defender for Cloud overview](../images/learn-public/aws-account-overview.png)
 
 *Source: [Connect your AWS accounts](https://learn.microsoft.com/en-us/azure/defender-for-cloud/quickstart-onboard-aws).*
 

@@ -15,11 +15,17 @@ Last updated: 2026-12-06
 
 [Back to the documentation hub](index.md)
 
+<p align="center">
+  <img src="./images/generated/defender-for-cloud-setup-flow.png" alt="Microsoft Defender for Cloud complete setup flow" width="900">
+</p>
+
+*Figure 1 — Connect, secure, configure, verify, and operate in a controlled rollout.*
+
 Microsoft Defender is Microsoft's security product family. The correct product
 depends on whether the asset is a cloud resource, device, identity, mailbox,
 software as a service (SaaS) application, or security event.
 
-![Microsoft Defender for Cloud cloud-native application protection platform (CNAPP) capabilities across cloud environments](https://learn.microsoft.com/en-us/azure/defender-for-cloud/media/defender-for-cloud-introduction/defender-plans.png)
+![Microsoft Defender for Cloud cloud-native application protection platform (CNAPP) capabilities across cloud environments](images/learn-public/defender-plans.png)
 
 *Source: [Microsoft Defender for Cloud overview](https://learn.microsoft.com/en-us/azure/defender-for-cloud/defender-for-cloud-introduction).* 
 

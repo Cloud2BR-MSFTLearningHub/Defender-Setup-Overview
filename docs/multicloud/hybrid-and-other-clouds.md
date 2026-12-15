@@ -18,7 +18,7 @@ Azure Arc projects supported non-Azure resources into Azure management. This is
 the usual Defender for Cloud path for on-premises datacenters and cloud providers
 without a native Defender for Cloud connector.
 
-![Azure Arc management control plane for hybrid and multicloud resources](https://learn.microsoft.com/en-us/azure/azure-arc/media/overview/azure-arc-control-plane.png)
+![Azure Arc management control plane for hybrid and multicloud resources](../images/learn-public/azure-arc-control-plane.png)
 
 *Source: [Azure Arc overview](https://learn.microsoft.com/en-us/azure/azure-arc/overview).* 
 

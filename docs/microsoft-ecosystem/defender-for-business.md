@@ -18,7 +18,7 @@ medium-sized organizations. It can be licensed separately or included in
 eligible Microsoft 365 Business Premium subscriptions. It packages enterprise-grade
 endpoint security into a simplified, guided experience sized for lean IT teams.
 
-![Microsoft Defender for Business capabilities overview](https://learn.microsoft.com/en-us/defender-business/media/mdb-offering-overview.png)
+![Microsoft Defender for Business capabilities overview](../images/learn-public/defender-for-business-overview.png)
 
 *Source: [What is Microsoft Defender for Business](https://learn.microsoft.com/en-us/defender-business/mdb-overview).*
 

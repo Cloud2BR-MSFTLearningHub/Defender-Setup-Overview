@@ -18,7 +18,7 @@ and risk detections. Conditional Access can use that risk to require secure
 authentication, password change, or access blocking. It applies Microsoft's
 signal from trillions of authentications to spot compromised identities in real time.
 
-![Microsoft Entra ID Protection risk overview](https://learn.microsoft.com/en-us/entra/id-protection/media/overview-identity-protection/identity-protection-overview.png)
+![Microsoft Entra ID Protection risk overview](../images/learn-public/entra-id-protection-overview.png)
 
 *Source: [What is Microsoft Entra ID Protection](https://learn.microsoft.com/en-us/entra/id-protection/overview-identity-protection).*
 

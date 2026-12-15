@@ -18,7 +18,7 @@ Defender for Containers provides posture management, registry image
 vulnerability assessment, and runtime threat protection for supported
 Kubernetes environments.
 
-![Microsoft Defender for Containers architecture for an Arc-enabled Kubernetes cluster](https://learn.microsoft.com/en-us/azure/defender-for-cloud/media/defender-for-containers/architecture-arc-cluster.png)
+![Microsoft Defender for Containers architecture for an Arc-enabled Kubernetes cluster](../images/learn-public/containers-arc-architecture.png)
 
 *Source: [Microsoft Defender for Containers architecture](https://learn.microsoft.com/en-us/azure/defender-for-cloud/defender-for-containers-architecture).* 
 

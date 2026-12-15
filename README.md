@@ -1,6 +1,6 @@
 # Microsoft Defender Setup and Overview Hub
 
-Costa Rica
+Atlanta, USA
 
 [![GitHub](https://img.shields.io/badge/--181717?logo=github&logoColor=ffffff)](https://github.com/)
 [Cloud2BR OSS - Learning Hub](https://github.com/Cloud2BR-MSFTLearningHub)
@@ -8,6 +8,21 @@ Costa Rica
 Last updated: 2026-12-06
 
 ----------
+
+<details markdown>
+<summary>List of References (Click to expand)</summary>
+
+- [Microsoft Defender for Cloud overview](https://learn.microsoft.com/en-us/azure/defender-for-cloud/defender-for-cloud-introduction)
+- [Defender for Cloud support matrix](https://learn.microsoft.com/en-us/azure/defender-for-cloud/support-matrix-defender-for-cloud)
+- [Microsoft Defender XDR overview](https://learn.microsoft.com/en-us/defender-xdr/microsoft-365-defender)
+- [Microsoft Defender documentation](https://learn.microsoft.com/en-us/defender/)
+- [Defender for Cloud pricing](https://azure.microsoft.com/en-us/pricing/details/defender-for-cloud/)
+
+</details>
+
+<p align="center">
+  <img src="./docs/images/generated/defender-for-cloud-setup-flow.png" alt="Microsoft Defender for Cloud complete setup flow" width="900">
+</p>
 
 Microsoft Defender is a family of security products, not a single switch. This
 repository explains where each product applies, what it protects, how it is
@@ -72,14 +87,6 @@ onboarded, and where its alerts and recommendations appear.
 Use the [deployment checklist](docs/operations/deployment-checklist.md) and
 [automation guide](docs/operations/automation-and-remediation.md) for rollout.
 Estimate and govern spend with the [licensing and cost guide](docs/operations/licensing-and-cost.md).
-
-## Authoritative references
-
-- [Microsoft Defender for Cloud overview](https://learn.microsoft.com/en-us/azure/defender-for-cloud/defender-for-cloud-introduction)
-- [Defender for Cloud support matrix](https://learn.microsoft.com/en-us/azure/defender-for-cloud/support-matrix-defender-for-cloud)
-- [Microsoft Defender XDR overview](https://learn.microsoft.com/en-us/defender-xdr/microsoft-365-defender)
-- [Microsoft Defender documentation](https://learn.microsoft.com/en-us/defender/)
-- [Defender for Cloud pricing](https://azure.microsoft.com/en-us/pricing/details/defender-for-cloud/)
 
 <!-- START BADGE -->
 <div align="center">

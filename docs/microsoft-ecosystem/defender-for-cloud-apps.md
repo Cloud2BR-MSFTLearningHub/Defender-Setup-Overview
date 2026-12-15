@@ -18,7 +18,7 @@ Defender for Cloud Apps is a cross-SaaS security solution for discovering cloud
 use, assessing application risk, protecting connected applications, and applying
 session and access controls with Microsoft Entra Conditional Access.
 
-![Microsoft Defender for Cloud Apps pillars: CASB, SSPM, XDR, and app governance](https://learn.microsoft.com/en-us/defender-cloud-apps/media/overview/defender-for-cloud-apps-pillars.png)
+![Microsoft Defender for Cloud Apps pillars: CASB, SSPM, XDR, and app governance](../images/learn-public/defender-cloud-apps-pillars.png)
 
 *Source: [Microsoft Defender for Cloud Apps overview](https://learn.microsoft.com/en-us/defender-cloud-apps/what-is-defender-for-cloud-apps).* 
 

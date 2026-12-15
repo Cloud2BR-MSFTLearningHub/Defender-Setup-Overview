@@ -19,7 +19,7 @@ data-plane activity with Microsoft threat intelligence. Because vaults store the
 secrets, keys, and certificates that unlock everything else, a compromised vault
 often means a compromised environment.
 
-![Defender for Cloud Key Vault security alerts page](https://learn.microsoft.com/en-us/azure/defender-for-cloud/media/defender-for-key-vault-intro/key-vault-security-page.png)
+![Defender for Cloud Key Vault security alerts page](../images/learn-public/key-vault-security-page.png)
 
 *Source: [Overview of Defender for Key Vault](https://learn.microsoft.com/en-us/azure/defender-for-cloud/defender-for-key-vault-introduction).*
 

@@ -22,7 +22,7 @@ what should I fix first. Foundational CSPM is free; enable and connect each envi
 Defender CSPM adds the context that separates a long list
 of findings from an actionable, risk-ranked plan.
 
-![Defender for Cloud security posture and secure score dashboard](https://learn.microsoft.com/en-us/azure/defender-for-cloud/media/secure-score-security-controls/security-posture-page.png)
+![Defender for Cloud security posture and secure score dashboard](../images/learn-public/security-posture-page.png)
 
 *Source: [Secure score in Microsoft Defender for Cloud](https://learn.microsoft.com/en-us/azure/defender-for-cloud/secure-score-security-controls).*
 
@@ -83,7 +83,7 @@ exposure to impact.
 - Assign governance owners and remediation due dates.
 - Use Cloud Security Explorer and attack paths to investigate exposure chains.
 
-![Attack path analysis linking an exposed resource to sensitive data](https://learn.microsoft.com/en-us/azure/defender-for-cloud/media/concept-cloud-map/attack-path.png)
+![Attack path analysis linking an exposed resource to sensitive data](../images/learn-public/attack-path.png)
 
 *Source: [Attack path analysis](https://learn.microsoft.com/en-us/azure/defender-for-cloud/concept-attack-path).*
 

@@ -19,7 +19,7 @@ abuse, unusual administration, or destructive changes. Azure Resource Manager is
 the management layer every deployment, role change, and configuration passes
 through, so it is where an attacker with stolen credentials operates.
 
-![Azure Resource Manager as the consistent management layer monitored by Defender](https://learn.microsoft.com/en-us/azure/defender-for-cloud/media/defender-for-resource-manager-introduction/consistent-management-layer-with-defender.png)
+![Azure Resource Manager as the consistent management layer monitored by Defender](../images/learn-public/resource-manager-consistent-layer.png)
 
 *Source: [Overview of Defender for Resource Manager](https://learn.microsoft.com/en-us/azure/defender-for-cloud/defender-for-resource-manager-introduction).*
 

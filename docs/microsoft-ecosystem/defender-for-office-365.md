@@ -18,7 +18,7 @@ Defender for Office 365 protects email and collaboration against phishing,
 malware, malicious links, business email compromise, and related attacks across
 Exchange Online, Teams, SharePoint, and OneDrive capabilities.
 
-![Microsoft Defender for Office 365 protection layers for email and collaboration](https://learn.microsoft.com/en-us/defender-office-365/media/eop-mdop1-mdop2-comparison.png)
+![Microsoft Defender for Office 365 protection layers for email and collaboration](../images/learn-public/defender-office-365-comparison.png)
 
 *Source: [Defender for Office 365 protection ladder](https://learn.microsoft.com/en-us/defender-office-365/mdo-about).* 
 

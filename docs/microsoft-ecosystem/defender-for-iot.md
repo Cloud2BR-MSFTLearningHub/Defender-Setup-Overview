@@ -19,7 +19,7 @@ can also use Defender for Endpoint capabilities on supported networks and device
 OT and IoT devices are often unpatchable, long-lived, and invisible to IT tools,
 which makes purpose-built, passive monitoring essential.
 
-![Defender for IoT end-to-end coverage across OT and enterprise IoT](https://learn.microsoft.com/en-us/azure/defender-for-iot/organizations/media/overview/end-to-end-coverage.png)
+![Defender for IoT end-to-end coverage across OT and enterprise IoT](../images/learn-public/defender-for-iot-coverage.png)
 
 *Source: [Defender for IoT overview](https://learn.microsoft.com/en-us/azure/defender-for-iot/organizations/overview).*
 

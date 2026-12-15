@@ -57,6 +57,12 @@ and security operations.
   </a>
 </div>
 
+<p align="center">
+  <img src="./images/generated/defender-cnapp-coverage.png" alt="Microsoft Defender CNAPP coverage across cloud environments and workloads" width="900">
+</p>
+
+*Figure 1 — Defender for Cloud connects cloud environments to unified posture, workload protection, recommendations, alerts, incidents, and remediation.*
+
 ## Browse by environment
 
 | Environment | Recommended starting point |

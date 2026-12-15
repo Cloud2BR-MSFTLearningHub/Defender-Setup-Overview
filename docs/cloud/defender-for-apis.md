@@ -19,7 +19,7 @@ APIs expose business logic and data directly to the internet, and they are now
 one of the most common attack surfaces, so seeing which APIs exist and how they
 are being used is essential.
 
-![Defender for APIs endpoint details and risk context](https://learn.microsoft.com/en-us/azure/defender-for-cloud/media/defender-for-apis-introduction/endpoint-details.png)
+![Defender for APIs endpoint details and risk context](../images/learn-public/defender-apis-endpoint-details.png)
 
 *Source: [Overview of Defender for APIs](https://learn.microsoft.com/en-us/azure/defender-for-cloud/defender-for-apis-introduction).*
 
@@ -72,7 +72,7 @@ that matter most.
 
 ## Architecture and prerequisites
 
-![Defender for APIs coverage across API Management](https://learn.microsoft.com/en-us/azure/defender-for-cloud/media/defender-for-apis-introduction/templates-example.png)
+![Defender for APIs coverage across API Management](../images/learn-public/defender-apis-templates-example.png)
 
 *Source: [Overview of Defender for APIs](https://learn.microsoft.com/en-us/azure/defender-for-cloud/defender-for-apis-introduction).*
 

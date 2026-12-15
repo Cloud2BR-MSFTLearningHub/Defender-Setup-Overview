@@ -20,7 +20,7 @@ subplan that matches the database engine and hosting model. Databases hold the
 most sensitive data in most environments, so they are a primary target for
 injection, brute force, privilege abuse, and exfiltration.
 
-![Defender for Cloud database threat alerts](https://learn.microsoft.com/en-us/azure/defender-for-cloud/media/defender-for-databases-introduction/defender-alerts.png)
+![Defender for Cloud database threat alerts](../images/learn-public/defender-database-alerts.png)
 
 *Source: [Overview of Defender for Databases](https://learn.microsoft.com/en-us/azure/defender-for-cloud/defender-for-databases-introduction).*
 

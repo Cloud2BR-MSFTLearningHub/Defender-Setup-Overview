@@ -20,7 +20,7 @@ services and account types. Because storage accounts hold backups, application
 data, and shared content, they are a frequent target for exfiltration and a
 common delivery point for malware.
 
-![How Defender for Storage protects data against common threats](https://learn.microsoft.com/en-us/azure/defender-for-cloud/media/defender-for-storage-introduction/defender-for-storage-benefits.png)
+![How Defender for Storage protects data against common threats](../images/learn-public/defender-for-storage-benefits.png)
 
 *Source: [Overview of Defender for Storage](https://learn.microsoft.com/en-us/azure/defender-for-cloud/defender-for-storage-introduction).*
 
@@ -85,7 +85,7 @@ information, so the highest-value data receives the closest attention.
 
 ## Architecture and prerequisites
 
-![How Defender for Storage activity monitoring identifies threats to data](https://learn.microsoft.com/en-us/azure/defender-for-cloud/media/defender-for-storage-introduction/activity-monitoring.png)
+![How Defender for Storage activity monitoring identifies threats to data](../images/learn-public/defender-for-storage-activity.png)
 
 *Source: [Overview of Defender for Storage](https://learn.microsoft.com/en-us/azure/defender-for-cloud/defender-for-storage-introduction).*
 

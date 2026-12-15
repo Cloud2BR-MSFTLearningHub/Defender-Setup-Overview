@@ -18,7 +18,7 @@ Defender for Cloud connects Google Cloud organizations or projects to provide
 cloud posture management and selected workload protections for supported GCP
 resources.
 
-![Selecting Defender plans while onboarding a GCP project](https://learn.microsoft.com/en-us/azure/defender-for-cloud/media/quickstart-onboard-gcp/select-plans.png)
+![Selecting Defender plans while onboarding a GCP project](../images/learn-public/gcp-plans-selection.png)
 
 *Source: [Connect your GCP projects to Microsoft Defender for Cloud](https://learn.microsoft.com/en-us/azure/defender-for-cloud/quickstart-onboard-gcp).*
 

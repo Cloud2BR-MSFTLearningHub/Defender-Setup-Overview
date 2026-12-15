@@ -14,6 +14,12 @@ Last updated: 2026-07-27
 
 [Back to the documentation hub](../index.md)
 
+<p align="center">
+  <img src="../images/generated/defender-pilot-to-production.png" alt="Defender for Cloud pilot to production checklist" width="900">
+</p>
+
+*Figure 1 — Move from inventory and licensing validation to measured production rollout with rollback evidence.*
+
 Use this checklist for each Defender product or workload plan. Record evidence,
 owner, date, and scope instead of marking an item complete without validation.
 

@@ -18,7 +18,7 @@ on Azure App Service by correlating platform and workload signals. It watches fo
 reconnaissance, exploitation attempts, dangling DNS takeover, and post-exploit
 behavior that a web application firewall alone would not surface.
 
-![Defender for Cloud alert for a dangling DNS entry on an App Service app](https://learn.microsoft.com/en-us/azure/defender-for-cloud/media/defender-for-app-service-introduction/dangling-dns-alert.png)
+![Defender for Cloud alert for a dangling DNS entry on an App Service app](../images/learn-public/app-service-dangling-dns-alert.png)
 
 *Source: [Overview of Defender for App Service](https://learn.microsoft.com/en-us/azure/defender-for-cloud/defender-for-app-service-introduction).*
 

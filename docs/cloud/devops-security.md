@@ -20,7 +20,7 @@ DevOps (development and operations), and GitLab, with capability differences doc
 is to catch exposed secrets, vulnerable dependencies, and insecure
 infrastructure-as-code in the pipeline, where fixes are cheapest.
 
-![Defender for Cloud DevOps (development and operations) security posture across connected repositories](https://learn.microsoft.com/en-us/azure/defender-for-cloud/media/defender-for-devops-introduction/posture-management.png)
+![Defender for Cloud DevOps (development and operations) security posture across connected repositories](../images/learn-public/devops-posture-management.png)
 
 *Source: [Overview of DevOps (development and operations) security](https://learn.microsoft.com/en-us/azure/defender-for-cloud/defender-for-devops-introduction).*
 
@@ -73,7 +73,7 @@ the repository and pipeline owners who can actually resolve them.
 
 ## Architecture and prerequisites
 
-![Defender for Cloud DevOps (development and operations) security overview across connected environments](https://learn.microsoft.com/en-us/azure/defender-for-cloud/media/defender-for-devops-introduction/security-overview.png)
+![Defender for Cloud DevOps (development and operations) security overview across connected environments](../images/learn-public/devops-security-overview.png)
 
 *Source: [Overview of DevOps (development and operations) security](https://learn.microsoft.com/en-us/azure/defender-for-cloud/defender-for-devops-introduction).*
 
